@@ -493,5 +493,8 @@
   },
   "3.0.30": {
     "en": "Fixed a crash when sending videos; large images are no longer stored for the chat widget."
+  },
+  "3.0.31": {
+    "en": "FIX: pairing via the mobile app when switching to WhatsApp to enter the code; if the pairing screen closed anyway, Add device continues where you left off"
   }
 }
