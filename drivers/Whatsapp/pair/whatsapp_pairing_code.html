@@ -145,8 +145,24 @@
             });
         }
 
-        poll();
-        pollTimer = setInterval(poll, 2000);
+        function startPolling() {
+            if (pollTimer || leaving || failed || document.hidden) return;
+            poll();
+            pollTimer = setInterval(poll, 2000);
+        }
+
+        // Stay quiet while the user is away. On a phone they leave the Homey
+        // app to type the code into WhatsApp, and calls into a backgrounded
+        // dialog get it torn down when they come back (reports 387b305b,
+        // 82fffc9e: READY, then "pair session disconnected"). Up to 3.0.8 the
+        // view sent nothing in that window and the dialog survived. Poll again
+        // as soon as the page is visible: the first answer then says `linked`.
+        document.addEventListener('visibilitychange', function () {
+            if (document.hidden) stopPolling();
+            else startPolling();
+        });
+
+        startPolling();
 
         Homey.getOptions(function (err, options) {
             if (err) return Homey.error(err);
