@@ -11,6 +11,14 @@
         var $text = document.querySelector('#instructions .text');
         var $next = document.querySelector('#hy-nav-next');
 
+        // An earlier pair dialog may have closed after WhatsApp had already
+        // linked (on a phone, Homey closes it while you are in WhatsApp typing
+        // the code). The driver kept that session; continue with it. The view
+        // navigates itself: a driver-side showView is ignored on custom views.
+        Homey.emit('resume_pairing', null, function (err, result) {
+            if (!err && result && result.view) Homey.showView(result.view);
+        });
+
         Homey.getOptions(function (err, options) {
             if (err) return Homey.error(err);
 
