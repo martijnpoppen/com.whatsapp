@@ -14,7 +14,10 @@ const ORPHAN_SWEEP_DELAY_MS = 15000;
 // linked, then "pair session disconnected" ~30s in). The WhatsApp side is fine,
 // so keep it: the next "Add device" picks it up instead of starting over.
 const DETACHED_TTL_MS = 30 * 60 * 1000;
-const DETACHED_POLL_MS = 4000;
+// Nobody is waiting on screen, so no need for the 4s pace of the pair dialog.
+// Every check logs a "Client exists" line, which flooded diagnostic reports
+// (8f7aa035, e2ff6e69) while a closed dialog's code was still pending.
+const DETACHED_POLL_MS = 15000;
 
 // How long the device list waits for WhatsApp to confirm the link. The unregistered socket gives up on its own after ~3 min
 // (QR refs exhausted -> auth_failure), which ends the wait earlier with the
