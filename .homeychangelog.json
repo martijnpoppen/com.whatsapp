@@ -496,5 +496,8 @@
   },
   "3.0.31": {
     "en": "FIX: pairing via the mobile app when switching to WhatsApp to enter the code; if the pairing screen closed anyway, Add device continues where you left off"
+  },
+  "3.0.32": {
+    "en": "FIX: \"Couldn't link device\" when entering the pairing code in WhatsApp"
   }
 }
