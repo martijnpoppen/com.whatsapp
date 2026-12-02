@@ -499,5 +499,8 @@
   },
   "3.0.32": {
     "en": "FIX: \"Couldn't link device\" when entering the pairing code in WhatsApp"
+  },
+  "3.0.33": {
+    "en": "OPT: more reliable check for new pairings"
   }
 }
