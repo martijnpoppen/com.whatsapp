@@ -502,5 +502,8 @@
   },
   "3.0.33": {
     "en": "OPT: more reliable check for new pairings"
+  },
+  "3.0.34": {
+    "en": "FIX: pairing shows WhatsApp's reason when it refuses the code request"
   }
 }
