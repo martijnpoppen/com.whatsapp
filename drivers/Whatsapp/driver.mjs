@@ -254,8 +254,6 @@ export default class mainDriver extends Homey.Driver {
 
         ctx._checkInterval = ctx.homey.setInterval(async () => {
             try {
-                ctx.homey.app.log(`[Driver] ${ctx.id} - setCheckInterval - poll`, { client: clientTag(guid) });
-
                 if (!ctx.WhatsappClients[guid]) {
                     ctx.homey.app.log(`[Driver] ${ctx.id} - setCheckInterval - client gone, stopping`);
                     ctx.stopCheckInterval(ctx);
@@ -267,14 +265,21 @@ export default class mainDriver extends Homey.Driver {
                 // getData() returns false while the client is still starting up.
                 if (!data || data.clientID !== guid) return;
 
-                // data carries the real clientID — the /userdata/auth directory name. Tag it.
-                ctx.homey.app.log(`[Driver] ${ctx.id} - setCheckInterval - ${data.type}`, {
-                    ...data,
-                    clientID: clientTag(data.clientID),
-                    // The phone number rides along in data; diagnostics reports
-                    // are not the place for it.
-                    usePairingCode: !!data.usePairingCode
-                });
+                // Only when something changed: logging every 4s poll pushed
+                // the start of the pairing out of the diagnostic report
+                // (ad3514c8) — Homey keeps only the end of the log.
+                const logKey = `${data.type}:${data.msg}`;
+                if (ctx._lastPollLog !== logKey) {
+                    ctx._lastPollLog = logKey;
+                    // data carries the real clientID — the /userdata/auth directory name. Tag it.
+                    ctx.homey.app.log(`[Driver] ${ctx.id} - setCheckInterval - ${data.type}`, {
+                        ...data,
+                        clientID: clientTag(data.clientID),
+                        // The phone number rides along in data; diagnostics reports
+                        // are not the place for it.
+                        usePairingCode: !!data.usePairingCode
+                    });
+                }
 
                 if (data.type === 'READY') {
                     ctx.stopCheckInterval(ctx);
@@ -370,6 +375,7 @@ export default class mainDriver extends Homey.Driver {
         this.pairFailed = false;
         this.pairFinished = false;
         this.resumed = false;
+        this._lastPollLog = null;
         this._finishing = null;
         this.results = [];
     }
