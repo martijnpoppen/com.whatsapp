@@ -505,5 +505,8 @@
   },
   "3.0.34": {
     "en": "FIX: pairing shows WhatsApp's reason when it refuses the code request"
+  },
+  "3.0.35": {
+    "en": "FIX: Baileys 7.1.1 and better pairing diagnostics"
   }
 }
